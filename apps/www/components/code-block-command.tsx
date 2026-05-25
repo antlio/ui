@@ -39,13 +39,13 @@ export function CodeBlockCommand({
     }
   }, [hasCopied])
 
-  const packageManager = config.packageManager || "pnpm"
+  const packageManager = config.packageManager || "bun"
   const tabs = React.useMemo(() => {
     return {
+      bun: __bun__,
       pnpm: __pnpm__,
       npm: __npm__,
       yarn: __yarn__,
-      bun: __bun__,
     }
   }, [__npm__, __pnpm__, __yarn__, __bun__])
 
@@ -74,7 +74,7 @@ export function CodeBlockCommand({
         onValueChange={(value) => {
           setConfig({
             ...config,
-            packageManager: value as "pnpm" | "npm" | "yarn" | "bun",
+            packageManager: value as "bun" | "pnpm" | "npm" | "yarn",
           })
         }}
       >
